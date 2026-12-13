@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="820" viewBox="0 0 1240 820" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1240" height="820" fill="#ffffff"/>
+  <text x="40" y="50" font-size="26" font-weight="700" fill="#111827">Lecteur P1 : câblage RJ12 → Mini D1 ESP32</text>
+  <text x="40" y="76" font-size="15" fill="#4b5563">Carte vue de dos (côté inscriptions), USB en haut. Seule la rangée intérieure de chaque côté est dessinée.</text>
+
+  <!-- Board -->
+  <rect x="200" y="98" width="80" height="26" rx="4" fill="#c0c4cc" stroke="#6b7280"/>
+  <rect x="40" y="120" width="400" height="480" rx="10" fill="#1d3f8f"/>
+  <text x="240" y="580" font-size="15" fill="#c7d2fe" text-anchor="middle">MINI D1 ESP32</text>
+
+  <!-- Left inner column (x=150) -->
+  <g font-size="14" fill="#e0e7ff" text-anchor="end">
+    <text x="132" y="185" font-weight="700" fill="#fde047">3.3V</text>
+    <text x="132" y="235">IO5</text>
+    <text x="132" y="285">IO23</text>
+    <text x="132" y="335">IO19</text>
+    <text x="132" y="385">IO18</text>
+    <text x="132" y="435">IO26</text>
+    <text x="132" y="485">SVP</text>
+    <text x="132" y="535">RST</text>
+  </g>
+  <g fill="#8a8f99">
+    <circle cx="150" cy="230" r="9"/><circle cx="150" cy="280" r="9"/><circle cx="150" cy="330" r="9"/>
+    <circle cx="150" cy="380" r="9"/><circle cx="150" cy="430" r="9"/><circle cx="150" cy="480" r="9"/><circle cx="150" cy="530" r="9"/>
+  </g>
+
+  <!-- Right inner column (x=390) -->
+  <g font-size="14" fill="#e0e7ff" text-anchor="end">
+    <text x="372" y="335">IO17</text>
+    <text x="372" y="385">IO21</text>
+    <text x="372" y="435">IO22</text>
+    <text x="372" y="485">RXD</text>
+    <text x="372" y="535">TXD</text>
+  </g>
+  <g fill="#8a8f99">
+    <circle cx="390" cy="330" r="9"/><circle cx="390" cy="380" r="9"/><circle cx="390" cy="430" r="9"/>
+    <circle cx="390" cy="480" r="9"/><circle cx="390" cy="530" r="9"/>
+  </g>
+
+  <!-- Resistor 3.3V -> IO16 (on the back of the board) -->
+  <path d="M150,180 H215 V280 H250 l6,-12 l12,24 l12,-24 l12,24 l12,-24 l12,24 l6,-12 H390" fill="none" stroke="#f97316" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="226" y="236" width="128" height="26" rx="5" fill="#fff7ed" stroke="#f97316"/>
+  <text x="290" y="254" font-size="14" font-weight="700" fill="#9a3412" text-anchor="middle">4,7 kΩ</text>
+
+  <!-- Wires -->
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <!-- white: pin 1 +5V -->
+    <path d="M1090,180 H900" stroke="#6b7280" stroke-width="9"/>
+    <path d="M1090,180 H900" stroke="#ffffff" stroke-width="5"/>
+    <path d="M900,180 H390" stroke="#6b7280" stroke-width="9"/>
+    <path d="M900,180 H390" stroke="#ffffff" stroke-width="5"/>
+    <!-- black: pin 2 data request, bridged to white -->
+    <path d="M1090,225 H900 V180" stroke="#111111" stroke-width="5"/>
+    <!-- red: pin 3 data GND -->
+    <path d="M1090,270 H760 V230 H390" stroke="#dc2626" stroke-width="5"/>
+    <!-- green: pin 4 not used -->
+    <path d="M1090,315 H965" stroke="#16a34a" stroke-width="5"/>
+    <path d="M958,303 V327" stroke="#16a34a" stroke-width="5"/>
+    <!-- yellow: pin 5 data -->
+    <path d="M1090,360 H700 V280 H390" stroke="#eab308" stroke-width="5"/>
+    <!-- blue: pin 6 power GND, joins red, hops over yellow -->
+    <path d="M1090,405 H800 V372 A12,12 0 0 1 800,348 V270" stroke="#2563eb" stroke-width="5"/>
+  </g>
+  <circle cx="900" cy="180" r="6" fill="#111"/>
+  <circle cx="900" cy="225" r="6" fill="#111"/>
+  <circle cx="800" cy="270" r="6" fill="#111"/>
+
+  <!-- Used pads on top of wires -->
+  <g stroke="#ffffff" stroke-width="2" fill="#facc15">
+    <circle cx="150" cy="180" r="11"/>
+    <circle cx="390" cy="180" r="11"/>
+    <circle cx="390" cy="230" r="11"/>
+    <circle cx="390" cy="280" r="11"/>
+  </g>
+  <g font-size="14" font-weight="700" fill="#fde047" text-anchor="end">
+    <text x="372" y="185">VCC 5V</text>
+    <text x="372" y="235">GND</text>
+    <text x="372" y="292">IO16</text>
+  </g>
+
+  <!-- Wire notes -->
+  <text x="645" y="168" font-size="13" fill="#374151" text-anchor="middle">+5 V du compteur : alimente la carte</text>
+  <text x="948" y="320" font-size="13" fill="#374151" text-anchor="end">non utilisé</text>
+  <text x="890" y="208" font-size="13" fill="#374151" text-anchor="end">pont blanc + noir</text>
+
+  <!-- RJ12 plug -->
+  <rect x="1090" y="150" width="90" height="285" rx="10" fill="#eef2f7" stroke="#9ca3af" stroke-width="2"/>
+  <text x="1135" y="135" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">Fiche RJ12</text>
+  <text x="1135" y="455" font-size="13" fill="#4b5563" text-anchor="middle">→ port P1</text>
+  <text x="1135" y="473" font-size="13" fill="#4b5563" text-anchor="middle">du compteur</text>
+  <g font-size="14" fill="#111827" text-anchor="middle" font-weight="700">
+    <text x="1135" y="185">1</text><text x="1135" y="230">2</text><text x="1135" y="275">3</text>
+    <text x="1135" y="320">4</text><text x="1135" y="365">5</text><text x="1135" y="410">6</text>
+  </g>
+  <g font-size="13" fill="#111827" text-anchor="end">
+    <text x="1082" y="172">blanc · +5 V</text>
+    <text x="1082" y="217">noir · Data Request</text>
+    <text x="1082" y="262">rouge · masse données</text>
+    <text x="1082" y="307">vert</text>
+    <text x="1082" y="352">jaune · DATA</text>
+    <text x="1082" y="397">bleu · masse alim.</text>
+  </g>
+
+  <!-- Notes -->
+  <rect x="40" y="625" width="1160" height="170" rx="10" fill="#f9fafb" stroke="#e5e7eb"/>
+  <g font-size="15" fill="#111827">
+    <text x="60" y="655"><tspan font-weight="700">Résistance 4,7 kΩ</tspan> (jaune-violet-rouge) entre la pastille IO16 et la pastille 3.3V, soudée au dos de la carte avec le fil jaune.</text>
+    <text x="60" y="683"><tspan font-weight="700">Blanc + noir</tspan> soudés ensemble : le compteur envoie ses données en continu. Rouge et bleu vont tous les deux sur GND.</text>
+    <text x="60" y="711"><tspan font-weight="700">Alimentation :</tspan> la carte est alimentée par le compteur via VCC. Ne branche jamais l'USB quand elle est sur le compteur.</text>
+    <text x="60" y="739"><tspan font-weight="700">Avant de souder :</tspan> fiche branchée sur le P1 activé, multimètre + sur le blanc et − sur le bleu → tu dois lire +5 V.</text>
+    <text x="60" y="767">Si tu lis −5 V, le câble est dans l'autre sens : il faut inverser l'ordre des couleurs (bleu = broche 1).</text>
+  </g>
+</svg>

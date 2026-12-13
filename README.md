@@ -13,7 +13,13 @@ Testé sur un compteur Landis+Gyr d'ORES (version P1 `50221`), avec une Wemos D1
 
 ## Câblage
 
-![Schéma de câblage](docs/cablage.png)
+![Quoi souder où](docs/cablage.png)
+
+Le trajet de chaque fil, de la fiche RJ12 jusqu'aux pastilles de la carte :
+
+![Trajet des fils](docs/cablage-fils.png)
+
+Les deux schémas existent aussi en SVG dans `docs/`.
 
 | Fil | Broche P1 | Rôle | Sur la carte |
 |---|---|---|---|

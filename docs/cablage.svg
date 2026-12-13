@@ -10,11 +10,11 @@
     <line x1="45" y1="180" x2="120" y2="180" stroke="#6b7280" stroke-width="13" stroke-linecap="round"/>
     <line x1="45" y1="180" x2="120" y2="180" stroke="#ffffff" stroke-width="9" stroke-linecap="round"/>
     <text x="140" y="186"><tspan font-weight="700">1</tspan>  blanc · +5 V</text>
-    <text x="350" y="186" font-weight="700">→ soudé au fil noir ①</text>
+    <text x="350" y="186" font-weight="700">→ avec le noir, sur VCC ①②</text>
     <!-- 2 black -->
     <line x1="45" y1="240" x2="120" y2="240" stroke="#111111" stroke-width="11" stroke-linecap="round"/>
     <text x="140" y="246"><tspan font-weight="700">2</tspan>  noir · Data Request</text>
-    <text x="350" y="246" font-weight="700">→ soudé au fil blanc ①</text>
+    <text x="350" y="246" font-weight="700">→ avec le blanc, sur VCC ①</text>
     <!-- 3 red -->
     <line x1="45" y1="300" x2="120" y2="300" stroke="#dc2626" stroke-width="11" stroke-linecap="round"/>
     <text x="140" y="306"><tspan font-weight="700">3</tspan>  rouge · masse</text>
@@ -90,7 +90,8 @@
     <line x1="1098" y1="320" x2="1140" y2="320"/>
   </g>
   <g font-size="15" fill="#111827">
-    <text x="1148" y="225" fill="#6b7280">rien ②</text>
+    <circle cx="1155" cy="215" r="7" fill="#ffffff" stroke="#6b7280" stroke-width="2"/><text x="1168" y="225" font-weight="700">blanc +</text>
+    <circle cx="1240" cy="215" r="7" fill="#111111"/><text x="1253" y="225" font-weight="700">noir</text>
     <circle cx="1155" cy="265" r="7" fill="#dc2626"/><text x="1168" y="275" font-weight="700">rouge +</text>
     <circle cx="1240" cy="265" r="7" fill="#2563eb"/><text x="1253" y="275" font-weight="700">bleu</text>
     <circle cx="1155" cy="315" r="7" fill="#eab308"/><text x="1168" y="325" font-weight="700">jaune +</text>
@@ -100,11 +101,11 @@
   <!-- ===== Notes ===== -->
   <rect x="40" y="665" width="1240" height="200" rx="12" fill="#f9fafb" stroke="#e5e7eb"/>
   <g font-size="16" fill="#111827">
-    <text x="62" y="702"><tspan font-weight="700">①  Blanc + noir</tspan> soudés ensemble, puis gainés : le compteur envoie alors ses données en continu.</text>
-    <text x="62" y="738"><tspan font-weight="700">②  VCC :</tspan> rien pendant les tests, la carte est alimentée par l'USB. Plus tard, pour se passer de l'USB :</text>
-    <text x="96" y="762">souder aussi le blanc sur VCC, et ne plus jamais brancher l'USB en même temps.</text>
+    <text x="62" y="702"><tspan font-weight="700">①  Blanc + noir</tspan> soudés ensemble : le compteur envoie alors ses données en continu.</text>
+    <text x="62" y="738"><tspan font-weight="700">②  VCC :</tspan> la jonction blanc + noir alimente la carte par le compteur. Ne branche jamais l'USB</text>
+    <text x="96" y="762">quand la carte est sur le compteur. Pour un premier test en USB, laisse VCC libre.</text>
     <text x="62" y="798"><tspan font-weight="700">③  Avant de souder :</tspan> fiche sur le port P1 activé, multimètre + sur le blanc, − sur le bleu → tu dois lire +5 V.</text>
-    <text x="96" y="822">Si tu lis −5 V, le câble est dans l'autre sens : ne soude pas, dis-le-moi.</text>
+    <text x="96" y="822">Si tu lis −5 V, le câble est dans l'autre sens : inverse l'ordre des couleurs avant de souder.</text>
     <text x="62" y="852" fill="#4b5563">Résistance 4,7 kΩ = anneaux jaune · violet · rouge (· or). Elle se pose au dos de la carte, en travers, de 3.3V à IO16.</text>
   </g>
 </svg>
