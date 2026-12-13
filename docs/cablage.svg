@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="900" viewBox="0 0 1320 900" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1320" height="900" fill="#ffffff"/>
+  <text x="40" y="52" font-size="28" font-weight="700" fill="#111827">Lecteur P1 : quoi souder où</text>
+  <text x="40" y="80" font-size="15" fill="#4b5563">Câble RJ12 (6 fils) → Mini D1 ESP32 · résistance 4,7 kΩ</text>
+
+  <!-- ===== Left: the 6 wires ===== -->
+  <text x="40" y="135" font-size="18" font-weight="700" fill="#111827">Les fils du câble</text>
+  <g font-size="16" fill="#111827">
+    <!-- 1 white -->
+    <line x1="45" y1="180" x2="120" y2="180" stroke="#6b7280" stroke-width="13" stroke-linecap="round"/>
+    <line x1="45" y1="180" x2="120" y2="180" stroke="#ffffff" stroke-width="9" stroke-linecap="round"/>
+    <text x="140" y="186"><tspan font-weight="700">1</tspan>  blanc · +5 V</text>
+    <text x="350" y="186" font-weight="700">→ soudé au fil noir ①</text>
+    <!-- 2 black -->
+    <line x1="45" y1="240" x2="120" y2="240" stroke="#111111" stroke-width="11" stroke-linecap="round"/>
+    <text x="140" y="246"><tspan font-weight="700">2</tspan>  noir · Data Request</text>
+    <text x="350" y="246" font-weight="700">→ soudé au fil blanc ①</text>
+    <!-- 3 red -->
+    <line x1="45" y1="300" x2="120" y2="300" stroke="#dc2626" stroke-width="11" stroke-linecap="round"/>
+    <text x="140" y="306"><tspan font-weight="700">3</tspan>  rouge · masse</text>
+    <text x="350" y="306" font-weight="700">→ pastille GND</text>
+    <!-- 4 green -->
+    <line x1="45" y1="360" x2="120" y2="360" stroke="#16a34a" stroke-width="11" stroke-linecap="round"/>
+    <text x="140" y="366"><tspan font-weight="700">4</tspan>  vert · inutilisé</text>
+    <text x="350" y="366" font-weight="700" fill="#6b7280">→ rien : couper et isoler</text>
+    <!-- 5 yellow -->
+    <line x1="45" y1="420" x2="120" y2="420" stroke="#eab308" stroke-width="11" stroke-linecap="round"/>
+    <text x="140" y="426"><tspan font-weight="700">5</tspan>  jaune · DATA</text>
+    <text x="350" y="426" font-weight="700">→ pastille IO16</text>
+    <!-- 6 blue -->
+    <line x1="45" y1="480" x2="120" y2="480" stroke="#2563eb" stroke-width="11" stroke-linecap="round"/>
+    <text x="140" y="486"><tspan font-weight="700">6</tspan>  bleu · masse</text>
+    <text x="350" y="486" font-weight="700">→ pastille GND</text>
+    <!-- resistor -->
+    <path d="M45,550 H60 l5,-10 l10,20 l10,-20 l10,20 l10,-20 l5,10 H120" fill="none" stroke="#f97316" stroke-width="4" stroke-linejoin="round"/>
+    <text x="140" y="556">résistance 4,7 kΩ</text>
+    <text x="350" y="556" font-weight="700">→ une patte sur IO16,</text>
+    <text x="350" y="578" font-weight="700">   l'autre sur 3.3V</text>
+  </g>
+  <text x="40" y="625" font-size="14" fill="#4b5563">Numéros = broches du port P1. Vérifie le sens du câble avant de souder ③.</text>
+
+  <!-- ===== Right: the board, seen from the back ===== -->
+  <text x="930" y="110" font-size="15" fill="#4b5563" text-anchor="middle">Carte vue de DOS (côté inscriptions), USB en haut</text>
+  <rect x="890" y="128" width="80" height="26" rx="4" fill="#c0c4cc" stroke="#6b7280"/>
+  <rect x="760" y="150" width="340" height="470" rx="12" fill="#1d3f8f"/>
+  <text x="930" y="600" font-size="14" fill="#c7d2fe" text-anchor="middle">MINI D1 ESP32</text>
+
+  <!-- left inner column labels (outside left) -->
+  <g font-size="14" fill="#e5e7eb" text-anchor="end">
+    <text x="802" y="275" fill="#9ca3af">IO5</text><text x="802" y="325" fill="#9ca3af">IO23</text>
+    <text x="802" y="375" fill="#9ca3af">IO19</text><text x="802" y="425" fill="#9ca3af">IO18</text>
+    <text x="802" y="475" fill="#9ca3af">IO26</text><text x="802" y="525" fill="#9ca3af">SVP</text>
+    <text x="802" y="575" fill="#9ca3af">RST</text>
+  </g>
+  <!-- right inner column labels (outside right) -->
+  <g font-size="14" text-anchor="start" fill="#9ca3af">
+    <text x="1058" y="375">IO17</text><text x="1058" y="425">IO21</text>
+    <text x="1058" y="475">IO22</text><text x="1058" y="525">RXD</text>
+    <text x="1058" y="575">TXD</text>
+  </g>
+  <g fill="#8a8f99">
+    <circle cx="820" cy="270" r="9"/><circle cx="820" cy="320" r="9"/><circle cx="820" cy="370" r="9"/>
+    <circle cx="820" cy="420" r="9"/><circle cx="820" cy="470" r="9"/><circle cx="820" cy="520" r="9"/><circle cx="820" cy="570" r="9"/>
+    <circle cx="1040" cy="370" r="9"/><circle cx="1040" cy="420" r="9"/><circle cx="1040" cy="470" r="9"/>
+    <circle cx="1040" cy="520" r="9"/><circle cx="1040" cy="570" r="9"/>
+  </g>
+
+  <!-- resistor across the back of the board: 3.3V -> IO16 -->
+  <path d="M820,220 H880 V320 H905 l5,-11 l10,22 l10,-22 l10,22 l10,-22 l10,22 l5,-11 H1040" fill="none" stroke="#f97316" stroke-width="5" stroke-linejoin="round"/>
+  <text x="940" y="300" font-size="14" font-weight="700" fill="#fed7aa" text-anchor="middle">4,7 kΩ</text>
+
+  <!-- used pads -->
+  <g stroke="#ffffff" stroke-width="2.5" fill="#facc15">
+    <circle cx="820" cy="220" r="12"/>
+    <circle cx="1040" cy="220" r="12"/>
+    <circle cx="1040" cy="270" r="12"/>
+    <circle cx="1040" cy="320" r="12"/>
+  </g>
+  <g font-size="15" font-weight="700" fill="#fde047">
+    <text x="802" y="226" text-anchor="end">3.3V</text>
+    <text x="1058" y="226">VCC</text>
+    <text x="1058" y="276">GND</text>
+    <text x="1058" y="326">IO16</text>
+  </g>
+
+  <!-- callouts -->
+  <g stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="4 4">
+    <line x1="1098" y1="220" x2="1140" y2="220"/>
+    <line x1="1098" y1="270" x2="1140" y2="270"/>
+    <line x1="1098" y1="320" x2="1140" y2="320"/>
+  </g>
+  <g font-size="15" fill="#111827">
+    <text x="1148" y="225" fill="#6b7280">rien ②</text>
+    <circle cx="1155" cy="265" r="7" fill="#dc2626"/><text x="1168" y="275" font-weight="700">rouge +</text>
+    <circle cx="1240" cy="265" r="7" fill="#2563eb"/><text x="1253" y="275" font-weight="700">bleu</text>
+    <circle cx="1155" cy="315" r="7" fill="#eab308"/><text x="1168" y="325" font-weight="700">jaune +</text>
+    <text x="1168" y="345" font-weight="700" fill="#c2410c">résistance</text>
+  </g>
+
+  <!-- ===== Notes ===== -->
+  <rect x="40" y="665" width="1240" height="200" rx="12" fill="#f9fafb" stroke="#e5e7eb"/>
+  <g font-size="16" fill="#111827">
+    <text x="62" y="702"><tspan font-weight="700">①  Blanc + noir</tspan> soudés ensemble, puis gainés : le compteur envoie alors ses données en continu.</text>
+    <text x="62" y="738"><tspan font-weight="700">②  VCC :</tspan> rien pendant les tests, la carte est alimentée par l'USB. Plus tard, pour se passer de l'USB :</text>
+    <text x="96" y="762">souder aussi le blanc sur VCC, et ne plus jamais brancher l'USB en même temps.</text>
+    <text x="62" y="798"><tspan font-weight="700">③  Avant de souder :</tspan> fiche sur le port P1 activé, multimètre + sur le blanc, − sur le bleu → tu dois lire +5 V.</text>
+    <text x="96" y="822">Si tu lis −5 V, le câble est dans l'autre sens : ne soude pas, dis-le-moi.</text>
+    <text x="62" y="852" fill="#4b5563">Résistance 4,7 kΩ = anneaux jaune · violet · rouge (· or). Elle se pose au dos de la carte, en travers, de 3.3V à IO16.</text>
+  </g>
+</svg>

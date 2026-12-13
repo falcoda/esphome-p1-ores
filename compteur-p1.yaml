@@ -1,0 +1,73 @@
+esphome:
+  name: compteur-p1
+  friendly_name: Compteur P1
+
+esp32:
+  board: wemos_d1_mini32
+
+logger:
+
+api:
+  encryption:
+    key: !secret api_key
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  # The board is powered by the meter's P1 port (about 250 mA):
+  # a lower transmit power keeps the current peaks down.
+  output_power: 15dB
+  ap:
+    ssid: "Compteur-P1 secours"
+    password: !secret ap_password
+
+captive_portal:
+
+uart:
+  id: p1_uart
+  rx_pin:
+    number: GPIO16
+    inverted: true
+  baud_rate: 115200
+  rx_buffer_size: 1700
+
+dsmr:
+  uart_id: p1_uart
+  max_telegram_length: 1700
+
+sensor:
+  - platform: dsmr
+    energy_delivered_tariff1:
+      name: "Prélevé heures pleines"
+    energy_delivered_tariff2:
+      name: "Prélevé heures creuses"
+    energy_returned_tariff1:
+      name: "Injecté heures pleines"
+    energy_returned_tariff2:
+      name: "Injecté heures creuses"
+    power_delivered:
+      name: "Puissance prélevée"
+    power_returned:
+      name: "Puissance injectée"
+    voltage_l1:
+      name: "Tension L1"
+    current_l1:
+      name: "Courant L1"
+
+  - platform: wifi_signal
+    name: "Signal Wi-Fi"
+    update_interval: 60s
+
+  - platform: uptime
+    name: "Temps de fonctionnement"
+
+text_sensor:
+  - platform: dsmr
+    electricity_tariff:
+      name: "Tarif en cours"
+    p1_version_be:
+      name: "Version P1"

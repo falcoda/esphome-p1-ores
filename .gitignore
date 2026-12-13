@@ -1,0 +1,11 @@
+# ESPHome
+/.esphome/
+/secrets.yaml
+
+# Local tooling and logs
+/.venv/
+/.venv2025/
+/v2025/
+*.log
+logs-*.txt
+__pycache__/
