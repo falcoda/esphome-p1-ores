@@ -1,70 +1,72 @@
-# Lecteur P1 ESPHome pour compteur communicant ORES (Wallonie)
+# ESPHome P1 reader for ORES smart meters (Wallonia, Belgium)
 
-Un ESP32 branché sur le port P1 du compteur électrique communicant, qui envoie la consommation à Home Assistant toutes les secondes : prélèvement et injection en heures pleines et creuses, puissance instantanée, tension, courant et tarif en cours.
+An ESP32 plugged into the P1 port of the digital electricity meter, sending the readings to Home Assistant every second: import and export for peak and off-peak tariffs, live power, voltage, current and the active tariff.
 
-Testé sur un compteur Landis+Gyr d'ORES (version P1 `50221`), avec une Wemos D1 Mini ESP32 alimentée par le port P1 lui-même.
+Tested on an ORES Landis+Gyr meter (P1 version `50221`), with a Wemos D1 Mini ESP32 powered by the P1 port itself.
 
-## Matériel
+## Hardware
 
-- Une **Wemos D1 Mini ESP32** (ou une autre carte ESP32 en adaptant la broche RX).
-- Un **câble RJ12 6 fils** (6P6C) : une fiche va dans le compteur, l'autre bout est coupé et soudé sur la carte.
-- Une **résistance de 4,7 kΩ**.
-- Le **port P1 activé** par ORES : il est désactivé par défaut et l'activation se demande à ORES.
+- A **Wemos D1 Mini ESP32** (any ESP32 works if you adapt the RX pin).
+- A **6-wire RJ12 cable** (6P6C): one plug goes into the meter, the other end is cut and soldered to the board.
+- A **4.7 kΩ resistor**.
+- The **P1 port enabled** by ORES: it is off by default and you have to ask ORES to enable it.
 
-## Câblage
+## Wiring
 
-![Quoi souder où](docs/cablage.png)
+![What to solder where](docs/wiring.png)
 
-Le trajet de chaque fil, de la fiche RJ12 jusqu'aux pastilles de la carte :
+The path of each wire, from the RJ12 plug to the board's pads:
 
-![Trajet des fils](docs/cablage-fils.png)
+![Wire routing](docs/wiring-routing.png)
 
-Les deux schémas existent aussi en SVG dans `docs/`.
+Both diagrams are also available as SVG in `docs/`.
 
-| Fil | Broche P1 | Rôle | Sur la carte |
+| Wire | P1 pin | Function | On the board |
 |---|---|---|---|
-| Blanc | 1 | +5 V | soudé au noir, et sur **VCC** pour alimenter la carte par le compteur |
-| Noir | 2 | Data Request | soudé au blanc (le compteur envoie ses données en continu) |
-| Rouge | 3 | Masse des données | **GND** |
-| Vert | 4 | Non utilisé | coupé et isolé |
-| Jaune | 5 | Data | **IO16** |
-| Bleu | 6 | Masse de l'alimentation | **GND** |
+| White | 1 | +5 V | joined to black, and to **VCC** to power the board from the meter |
+| Black | 2 | Data Request | joined to white (the meter then sends data continuously) |
+| Red | 3 | Data ground | **GND** |
+| Green | 4 | Not used | cut and insulated |
+| Yellow | 5 | Data | **IO16** |
+| Blue | 6 | Power ground | **GND** |
 
-Plus une **résistance de 4,7 kΩ entre IO16 et 3.3V** : la ligne Data du compteur est à collecteur ouvert, et la résistance interne de l'ESP32 est trop faible pour que les messages passent proprement.
+Add a **4.7 kΩ resistor between IO16 and 3.3V**. The meter's data line is open collector, and the ESP32's internal pull-up is too weak for the telegrams to come through cleanly.
 
-Avant de souder, vérifie le sens du câble : fiche branchée sur le port P1 activé, multimètre + sur le blanc et − sur le bleu, tu dois lire +5 V. Si tu lis −5 V, l'ordre des couleurs est inversé.
+Before soldering, check the cable's orientation: with the plug in the enabled P1 port, put the multimeter's + on white and − on blue, you should read +5 V. If you read −5 V, the colour order is reversed.
 
-Attention :
+Be careful:
 
-- Ne relie jamais la ligne Data au 5 V : les entrées de l'ESP32 ne le supportent pas.
-- Quand le blanc est soudé sur VCC, ne branche plus l'USB pendant que la carte est sur le compteur. Les mises à jour se font par Wi-Fi.
-- Le port P1 fournit environ 250 mA. Si la carte redémarre en boucle, ajoute un condensateur de 470 à 1000 µF entre VCC et GND. La configuration réduit déjà la puissance d'émission Wi-Fi.
+- Never connect the data line to 5 V: the ESP32's inputs are not 5 V tolerant.
+- Once white is on VCC, never plug in USB while the board is on the meter. Updates go over Wi-Fi.
+- The P1 port supplies about 250 mA. If the board keeps rebooting, add a 470 to 1000 µF capacitor between VCC and GND. The configuration already lowers the Wi-Fi transmit power.
 
 ## Installation
 
-1. Copie `secrets.example.yaml` en `secrets.yaml` et remplis tes valeurs (Wi-Fi, clé API, mots de passe).
-2. Compile et flashe en USB la première fois, carte débranchée du compteur :
+1. Copy `secrets.example.yaml` to `secrets.yaml` and fill in your own values (Wi-Fi, API key, passwords).
+2. Build and flash over USB the first time, with the board unplugged from the meter:
    ```
    esphome run compteur-p1.yaml
    ```
-3. Les fois suivantes, par Wi-Fi : `esphome run compteur-p1.yaml --device <adresse IP de la carte>`.
-4. Dans Home Assistant, ajoute l'appareil ESPHome avec la clé API de ton `secrets.yaml`.
+3. Afterwards, over Wi-Fi: `esphome run compteur-p1.yaml --device <board IP address>`.
+4. In Home Assistant, add the ESPHome device with the API key from your `secrets.yaml`.
 
-Utilise une version d'ESPHome proche de celle de ton Home Assistant. Un firmware compilé avec une version d'ESPHome nettement plus récente que Home Assistant peut ne faire apparaître qu'une partie des capteurs.
+Use an ESPHome version close to your Home Assistant version. Firmware built with a much newer ESPHome than Home Assistant can make only some of the sensors show up.
 
-Sous Windows, compile depuis PowerShell plutôt que depuis Git Bash : l'installation d'ESP-IDF refuse les environnements MSys/Mingw.
+On Windows, build from PowerShell rather than Git Bash: the ESP-IDF installer refuses MSys/Mingw environments.
 
-## Dans Home Assistant
+## In Home Assistant
 
-- En Belgique, le **tarif 1 correspond aux heures pleines** et le **tarif 2 aux heures creuses**.
-- Tableau Énergie : « Prélevé heures pleines » et « Prélevé heures creuses » en consommation réseau, les deux « Injecté » en retour au réseau, « Puissance prélevée » en puissance du réseau.
-- Depuis 2026, en Wallonie, les heures creuses du bihoraire sont de 11 h à 17 h et de 22 h à 7 h, tous les jours.
+- In Belgium, **tariff 1 is peak** (heures pleines) and **tariff 2 is off-peak** (heures creuses).
+- Energy dashboard: the two "Prélevé" sensors as grid consumption, the two "Injecté" sensors as return to grid, "Puissance prélevée" as grid power.
+- Since 2026, Wallonia's dual-rate off-peak hours are 11:00 to 17:00 and 22:00 to 07:00, every day.
 
-## Dépannage
+The sensor names in `compteur-p1.yaml` are in French; rename them as you like.
 
-- **Rien dans les logs** : le port P1 n'est pas activé (0 V entre le blanc et le bleu), ou la ligne Data n'est pas sur la bonne broche.
-- **Le début des messages arrive mais rien n'est décodé** : vérifie la résistance de 4,7 kΩ entre IO16 et 3.3V, puis essaie `rx_buffer_size` et `max_telegram_length` à 4096.
+## Troubleshooting
 
-## Licence
+- **Nothing in the logs**: the P1 port is not enabled (0 V between white and blue), or the data line is on the wrong pin.
+- **The start of each telegram arrives but nothing is decoded**: check the 4.7 kΩ resistor between IO16 and 3.3V, then try `rx_buffer_size` and `max_telegram_length` at 4096.
+
+## License
 
 MIT

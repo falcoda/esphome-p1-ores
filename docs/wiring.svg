@@ -1,46 +1,46 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1320" height="900" viewBox="0 0 1320 900" font-family="Segoe UI, Arial, sans-serif">
   <rect width="1320" height="900" fill="#ffffff"/>
-  <text x="40" y="52" font-size="28" font-weight="700" fill="#111827">Lecteur P1 : quoi souder où</text>
-  <text x="40" y="80" font-size="15" fill="#4b5563">Câble RJ12 (6 fils) → Mini D1 ESP32 · résistance 4,7 kΩ</text>
+  <text x="40" y="52" font-size="28" font-weight="700" fill="#111827">P1 reader: what to solder where</text>
+  <text x="40" y="80" font-size="15" fill="#4b5563">RJ12 cable (6 wires) → Mini D1 ESP32 · 4.7 kΩ resistor</text>
 
   <!-- ===== Left: the 6 wires ===== -->
-  <text x="40" y="135" font-size="18" font-weight="700" fill="#111827">Les fils du câble</text>
+  <text x="40" y="135" font-size="18" font-weight="700" fill="#111827">The cable's wires</text>
   <g font-size="16" fill="#111827">
     <!-- 1 white -->
     <line x1="45" y1="180" x2="120" y2="180" stroke="#6b7280" stroke-width="13" stroke-linecap="round"/>
     <line x1="45" y1="180" x2="120" y2="180" stroke="#ffffff" stroke-width="9" stroke-linecap="round"/>
-    <text x="140" y="186"><tspan font-weight="700">1</tspan>  blanc · +5 V</text>
-    <text x="350" y="186" font-weight="700">→ avec le noir, sur VCC ①②</text>
+    <text x="140" y="186"><tspan font-weight="700">1</tspan>  white · +5 V</text>
+    <text x="350" y="186" font-weight="700">→ with black, on VCC ①②</text>
     <!-- 2 black -->
     <line x1="45" y1="240" x2="120" y2="240" stroke="#111111" stroke-width="11" stroke-linecap="round"/>
-    <text x="140" y="246"><tspan font-weight="700">2</tspan>  noir · Data Request</text>
-    <text x="350" y="246" font-weight="700">→ avec le blanc, sur VCC ①</text>
+    <text x="140" y="246"><tspan font-weight="700">2</tspan>  black · Data Request</text>
+    <text x="350" y="246" font-weight="700">→ with white, on VCC ①</text>
     <!-- 3 red -->
     <line x1="45" y1="300" x2="120" y2="300" stroke="#dc2626" stroke-width="11" stroke-linecap="round"/>
-    <text x="140" y="306"><tspan font-weight="700">3</tspan>  rouge · masse</text>
-    <text x="350" y="306" font-weight="700">→ pastille GND</text>
+    <text x="140" y="306"><tspan font-weight="700">3</tspan>  red · ground</text>
+    <text x="350" y="306" font-weight="700">→ GND pad</text>
     <!-- 4 green -->
     <line x1="45" y1="360" x2="120" y2="360" stroke="#16a34a" stroke-width="11" stroke-linecap="round"/>
-    <text x="140" y="366"><tspan font-weight="700">4</tspan>  vert · inutilisé</text>
-    <text x="350" y="366" font-weight="700" fill="#6b7280">→ rien : couper et isoler</text>
+    <text x="140" y="366"><tspan font-weight="700">4</tspan>  green · not used</text>
+    <text x="350" y="366" font-weight="700" fill="#6b7280">→ nothing: cut and insulate</text>
     <!-- 5 yellow -->
     <line x1="45" y1="420" x2="120" y2="420" stroke="#eab308" stroke-width="11" stroke-linecap="round"/>
-    <text x="140" y="426"><tspan font-weight="700">5</tspan>  jaune · DATA</text>
-    <text x="350" y="426" font-weight="700">→ pastille IO16</text>
+    <text x="140" y="426"><tspan font-weight="700">5</tspan>  yellow · DATA</text>
+    <text x="350" y="426" font-weight="700">→ IO16 pad</text>
     <!-- 6 blue -->
     <line x1="45" y1="480" x2="120" y2="480" stroke="#2563eb" stroke-width="11" stroke-linecap="round"/>
-    <text x="140" y="486"><tspan font-weight="700">6</tspan>  bleu · masse</text>
-    <text x="350" y="486" font-weight="700">→ pastille GND</text>
+    <text x="140" y="486"><tspan font-weight="700">6</tspan>  blue · ground</text>
+    <text x="350" y="486" font-weight="700">→ GND pad</text>
     <!-- resistor -->
     <path d="M45,550 H60 l5,-10 l10,20 l10,-20 l10,20 l10,-20 l5,10 H120" fill="none" stroke="#f97316" stroke-width="4" stroke-linejoin="round"/>
-    <text x="140" y="556">résistance 4,7 kΩ</text>
-    <text x="350" y="556" font-weight="700">→ une patte sur IO16,</text>
-    <text x="350" y="578" font-weight="700">   l'autre sur 3.3V</text>
+    <text x="140" y="556">4.7 kΩ resistor</text>
+    <text x="350" y="556" font-weight="700">→ one leg on IO16,</text>
+    <text x="350" y="578" font-weight="700">   the other on 3.3V</text>
   </g>
-  <text x="40" y="625" font-size="14" fill="#4b5563">Numéros = broches du port P1. Vérifie le sens du câble avant de souder ③.</text>
+  <text x="40" y="625" font-size="14" fill="#4b5563">Numbers = P1 port pins. Check the cable's orientation before soldering ③.</text>
 
   <!-- ===== Right: the board, seen from the back ===== -->
-  <text x="930" y="110" font-size="15" fill="#4b5563" text-anchor="middle">Carte vue de DOS (côté inscriptions), USB en haut</text>
+  <text x="930" y="110" font-size="15" fill="#4b5563" text-anchor="middle">Board seen from the BACK (printed side), USB at the top</text>
   <rect x="890" y="128" width="80" height="26" rx="4" fill="#c0c4cc" stroke="#6b7280"/>
   <rect x="760" y="150" width="340" height="470" rx="12" fill="#1d3f8f"/>
   <text x="930" y="600" font-size="14" fill="#c7d2fe" text-anchor="middle">MINI D1 ESP32</text>
@@ -67,7 +67,7 @@
 
   <!-- resistor across the back of the board: 3.3V -> IO16 -->
   <path d="M820,220 H880 V320 H905 l5,-11 l10,22 l10,-22 l10,22 l10,-22 l10,22 l5,-11 H1040" fill="none" stroke="#f97316" stroke-width="5" stroke-linejoin="round"/>
-  <text x="940" y="300" font-size="14" font-weight="700" fill="#fed7aa" text-anchor="middle">4,7 kΩ</text>
+  <text x="940" y="300" font-size="14" font-weight="700" fill="#fed7aa" text-anchor="middle">4.7 kΩ</text>
 
   <!-- used pads -->
   <g stroke="#ffffff" stroke-width="2.5" fill="#facc15">
@@ -90,22 +90,22 @@
     <line x1="1098" y1="320" x2="1140" y2="320"/>
   </g>
   <g font-size="15" fill="#111827">
-    <circle cx="1155" cy="215" r="7" fill="#ffffff" stroke="#6b7280" stroke-width="2"/><text x="1168" y="225" font-weight="700">blanc +</text>
-    <circle cx="1240" cy="215" r="7" fill="#111111"/><text x="1253" y="225" font-weight="700">noir</text>
-    <circle cx="1155" cy="265" r="7" fill="#dc2626"/><text x="1168" y="275" font-weight="700">rouge +</text>
-    <circle cx="1240" cy="265" r="7" fill="#2563eb"/><text x="1253" y="275" font-weight="700">bleu</text>
-    <circle cx="1155" cy="315" r="7" fill="#eab308"/><text x="1168" y="325" font-weight="700">jaune +</text>
-    <text x="1168" y="345" font-weight="700" fill="#c2410c">résistance</text>
+    <circle cx="1155" cy="215" r="7" fill="#ffffff" stroke="#6b7280" stroke-width="2"/><text x="1168" y="225" font-weight="700">white +</text>
+    <circle cx="1240" cy="215" r="7" fill="#111111"/><text x="1253" y="225" font-weight="700">black</text>
+    <circle cx="1155" cy="265" r="7" fill="#dc2626"/><text x="1168" y="275" font-weight="700">red +</text>
+    <circle cx="1240" cy="265" r="7" fill="#2563eb"/><text x="1253" y="275" font-weight="700">blue</text>
+    <circle cx="1155" cy="315" r="7" fill="#eab308"/><text x="1168" y="325" font-weight="700">yellow +</text>
+    <text x="1168" y="345" font-weight="700" fill="#c2410c">resistor</text>
   </g>
 
   <!-- ===== Notes ===== -->
   <rect x="40" y="665" width="1240" height="200" rx="12" fill="#f9fafb" stroke="#e5e7eb"/>
   <g font-size="16" fill="#111827">
-    <text x="62" y="702"><tspan font-weight="700">①  Blanc + noir</tspan> soudés ensemble : le compteur envoie alors ses données en continu.</text>
-    <text x="62" y="738"><tspan font-weight="700">②  VCC :</tspan> la jonction blanc + noir alimente la carte par le compteur. Ne branche jamais l'USB</text>
-    <text x="96" y="762">quand la carte est sur le compteur. Pour un premier test en USB, laisse VCC libre.</text>
-    <text x="62" y="798"><tspan font-weight="700">③  Avant de souder :</tspan> fiche sur le port P1 activé, multimètre + sur le blanc, − sur le bleu → tu dois lire +5 V.</text>
-    <text x="96" y="822">Si tu lis −5 V, le câble est dans l'autre sens : inverse l'ordre des couleurs avant de souder.</text>
-    <text x="62" y="852" fill="#4b5563">Résistance 4,7 kΩ = anneaux jaune · violet · rouge (· or). Elle se pose au dos de la carte, en travers, de 3.3V à IO16.</text>
+    <text x="62" y="702"><tspan font-weight="700">①  White + black</tspan> soldered together: the meter then sends its data continuously.</text>
+    <text x="62" y="738"><tspan font-weight="700">②  VCC:</tspan> the white + black joint powers the board from the meter. Never plug in USB</text>
+    <text x="96" y="762">while the board is on the meter. For a first test on USB, leave VCC free.</text>
+    <text x="62" y="798"><tspan font-weight="700">③  Before soldering:</tspan> plug in the enabled P1 port, multimeter + on white, − on blue → you should read +5 V.</text>
+    <text x="96" y="822">If you read −5 V, the cable is reversed: swap the colour order before soldering.</text>
+    <text x="62" y="852" fill="#4b5563">4.7 kΩ resistor = yellow · violet · red (· gold) bands. It lies across the back of the board, from 3.3V to IO16.</text>
   </g>
 </svg>
