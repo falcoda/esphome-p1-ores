@@ -1,6 +1,6 @@
 # ESPHome P1 reader for ORES smart meters (Wallonia, Belgium)
 
-An ESP32 plugged into the P1 port of the digital electricity meter, sending the readings to Home Assistant every second: import and export for peak and off-peak tariffs, live power, voltage, current and the active tariff.
+An ESP32 plugged into the P1 port of the digital electricity meter, sending the readings to Home Assistant every 15 seconds (the meter itself sends one every second; `request_interval` in the YAML sets the pace): import and export for peak and off-peak tariffs, live power, voltage, current and the active tariff.
 
 Tested on an ORES Landis+Gyr meter (P1 version `50221`), with a Wemos D1 Mini ESP32 powered by the P1 port itself.
 

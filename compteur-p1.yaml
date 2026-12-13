@@ -38,6 +38,9 @@ uart:
 dsmr:
   uart_id: p1_uart
   max_telegram_length: 1700
+  # The meter sends a telegram every second; keep one every 15 s so
+  # Home Assistant does not write to its SD card every second.
+  request_interval: 15s
 
 sensor:
   - platform: dsmr
